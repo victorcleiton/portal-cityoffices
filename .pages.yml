@@ -1,0 +1,132 @@
+# Painel de administração do Portal do Condômino City Offices (Pages CMS)
+# Cada item abaixo vira um formulário no painel. Ao salvar, a Vercel publica em cerca de 1 minuto.
+content:
+  - name: anuncios
+    label: Aluguel e venda
+    type: file
+    path: dados/anuncios.json
+    list: true
+    fields:
+      - name: unidade
+        label: Tipo de unidade
+        type: select
+        required: true
+        default: sala
+        options:
+          values:
+            - { value: sala, label: Sala }
+            - { value: loja, label: Loja }
+            - { value: vaga, label: Vaga de garagem }
+      - name: sala
+        label: Identificação
+        type: string
+        required: true
+        description: 'Como aparece no título do anúncio. Ex.: Sala 1204, Loja 03, Vaga 115.'
+      - name: andar
+        label: Andar
+        type: string
+        description: 'Ex.: 12º andar, Térreo, 1º subsolo.'
+      - name: tipo
+        label: Finalidade
+        type: select
+        required: true
+        default: aluguel
+        options:
+          values:
+            - { value: aluguel, label: Aluguel }
+            - { value: venda, label: Venda }
+            - { value: ambos, label: Aluguel ou venda }
+      - name: valor
+        label: Valor
+        type: string
+        description: 'Ex.: R$ 2.800/mês + condomínio, ou R$ 480.000.'
+      - name: area
+        label: Área
+        type: string
+        description: 'Ex.: 42 m². Para vaga: 2,60 × 5,00 m.'
+      - name: vagas
+        label: Vagas incluídas
+        type: string
+        description: 'Ex.: 1 vaga incluída, ou Sem vaga. Deixe vazio quando o anúncio for de uma vaga avulsa.'
+      - name: descricao
+        label: Descrição
+        type: text
+      - name: contato
+        label: Contato do anunciante
+        type: string
+        description: '**Só com autorização do proprietário (LGPD).** Deixe vazio para os interessados falarem com a Administração.'
+      - name: atualizado
+        label: Data de publicação
+        type: date
+        required: true
+        description: 'O anúncio sai do ar sozinho 60 dias depois desta data. Para renovar, troque pela data de hoje.'
+        options:
+          format: yyyy-MM-dd
+
+  - name: comunicados
+    label: Comunicados
+    type: file
+    path: dados/comunicados.json
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: data
+        label: Data do comunicado
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: texto
+        label: Texto
+        type: text
+        required: true
+        description: 'Deixe uma linha em branco para separar parágrafos.'
+      - name: duracao
+        label: Tempo no ar
+        type: select
+        required: true
+        default: sempre
+        description: 'Contado a partir da data do comunicado. Depois desse prazo ele some do portal sozinho.'
+        options:
+          values:
+            - { value: sempre, label: Até ser apagado }
+            - { value: '7', label: 7 dias }
+            - { value: '15', label: 15 dias }
+            - { value: '30', label: 30 dias }
+            - { value: '60', label: 60 dias }
+            - { value: '90', label: 90 dias }
+
+  - name: duvidas
+    label: Dúvidas frequentes
+    type: file
+    path: dados/duvidas.json
+    list: true
+    fields:
+      - name: pergunta
+        label: Pergunta
+        type: string
+        required: true
+      - name: resposta
+        label: Resposta
+        type: text
+        required: true
+
+  - name: feriados
+    label: Feriados
+    type: file
+    path: dados/feriados.json
+    list: true
+    fields:
+      - name: data
+        label: Data
+        type: date
+        required: true
+        description: 'Nos feriados o painel do portal mostra o prédio como em domingo (fechado, sem expediente).'
+        options:
+          format: yyyy-MM-dd
+      - name: nome
+        label: Feriado
+        type: string
