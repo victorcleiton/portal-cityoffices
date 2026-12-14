@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Portal do condômino do Condomínio Edifício City Offices, Brasília/DF.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#14283f">
 <title>City Offices | Portal do Condômino</title>
 <style>
@@ -443,6 +443,7 @@ a.fact b::after{content:" ›";color:var(--gold)}
   .next a:last-child{text-align:left}
 }
 @media print{.top,.tabbar,.foot,.areanav,.areasel,.next,.overlay,.sheet{display:none!important}.acc .body{display:block}}
+.aviso{background:#fff;border:1px solid var(--line,#e3e7ee);border-radius:14px;padding:18px 20px;margin:0 0 14px}.aviso small{color:#8a6d2b;font-weight:600}.aviso h2{margin:4px 0 8px;font-size:1.15rem}.aviso p{margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -547,8 +548,8 @@ const LGPD = {
    Domingos e feriados: fechados o dia todo. Fora do horário, entrada pela recepção. */
 const ACESSO = { semana:{abre:330, fecha:1320}, sabado:{abre:330, fecha:1080} };
 /* Feriados: o painel trata estes dias como domingo (prédio fechado, Administração sem expediente).
-   Formato AAAA-MM-DD. Atualize a lista todo ano. */
-const FERIADOS = ['2026-12-25','2027-01-01','2027-03-26','2027-04-21','2027-05-01','2027-09-07','2027-10-12','2027-11-02','2027-11-15','2027-11-20','2027-11-30','2027-12-25'];
+   Editados pelo painel de administração (arquivo dados/feriados.json). Esta lista é só reserva. */
+let FERIADOS = ['2026-12-25','2027-01-01','2027-03-26','2027-04-21','2027-05-01','2027-09-07','2027-10-12','2027-11-02','2027-11-15','2027-11-20','2027-11-30','2027-12-25'];
 
 /* Ícones (traço) */
 const IC = {"search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-4-4\"/>", "receipt": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2V3z\"/><path d=\"M9 8h6M9 12h6M9 16h3\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "idcard": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"11\" r=\"2\"/><path d=\"M6 16c.6-1.3 1.7-2 3-2s2.4.7 3 2M14 10h4M14 13h3\"/>", "chev": "<path d=\"m9 6 6 6-6 6\"/>", "home": "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/>", "grid": "<rect x=\"4\" y=\"4\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"4\" y=\"14\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"6\" height=\"6\" rx=\"1.5\"/>", "phone": "<path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/>", "close": "<path d=\"M6 6l12 12M18 6 6 18\"/>", "building": "<path d=\"M4 21V4h10v17\"/><path d=\"M14 9h6v12\"/><path d=\"M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3M17 13h0M17 17h0\"/>", "bolt": "<path d=\"M13 3 5 14h6l-1 7 8-11h-6l1-7z\"/>", "tool": "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z\"/>", "book": "<path d=\"M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14\"/><path d=\"M8 7h8M8 11h5\"/>", "shield": "<path d=\"M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z\"/><path d=\"m9 12 2 2 4-4\"/>", "key": "<circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"m11 12 9-9M16 7l3 3M14 9l2 2\"/>", "file": "<path d=\"M14 3H6v18h12V7l-4-4z\"/><path d=\"M14 3v4h4M9 13h6M9 17h6\"/>", "mail": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3 7 9 6 9-6\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 0 1 4.9.7c0 1.7-2.4 2.2-2.4 3.8M12 17h.01\"/>", "mega": "<path d=\"M3 10v4h4l7 4V6l-7 4H3z\"/><path d=\"M17 9a4 4 0 0 1 0 6\"/>", "snow": "<path d=\"M12 2v20M4 7l16 10M4 17 20 7\"/><path d=\"m9 4 3 2 3-2M9 20l3-2 3 2\"/>", "download": "<path d=\"M12 4v11m-5-5 5 5 5-5\"/><path d=\"M5 20h14\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5M12 8h.01\"/>"};
@@ -692,7 +693,7 @@ function enviarForm(k){const e=ENVIO[k];if(!e)return;const para=e.dpo&&LGPD.enca
  location.href='mailto:'+para+'?subject='+encodeURIComponent(e.assunto+' | City Offices')+'&body='+encodeURIComponent(corpo);
  toast('Seu e-mail foi aberto. Anexe o formulário preenchido antes de enviar.')}
 
-const FAQ = [
+let FAQ = [
  ['Como consigo a segunda via do boleto?',`Com a TCA Condomínios, pelo ${CONTATO.tca.rot}.`],
  ['Qual é o vencimento? Há desconto?','Vence no dia 5 de cada mês. Pagando até o dia 1º, você tem desconto.'],
  ['Posso usar o ar-condicionado fora do horário?',`Sim. A central funciona de segunda a sexta, das 6h às 22h. Para horário extra, peça por e-mail (${CONTATO.email}) com 24 horas de antecedência.`],
@@ -712,23 +713,33 @@ const FAQ = [
 ];
 
 /* =========================================================
-   ALUGUEL E VENDA — como publicar um anúncio
-   1. Copie um bloco { ... } abaixo e preencha.
-   2. tipo: 'aluguel', 'venda' ou 'ambos'. unidade: 'sala', 'loja' ou 'vaga'.
-      vagas: vagas incluídas (ex.: '1 vaga incluída' ou 'Sem vaga'); numa vaga avulsa, deixe ''.
-   3. atualizado: 'AAAA-MM-DD'. O anúncio sai do ar após VALIDADE_DIAS.
-   4. contato: só com autorização do proprietário. Vazio = via Administração.
-   5. ANTES DE PUBLICAR O PORTAL: MOSTRAR_EXEMPLOS = false.
+   CONTEÚDO EDITÁVEL PELO PAINEL DE ADMINISTRAÇÃO
+   Anúncios, comunicados, dúvidas frequentes e feriados ficam na
+   pasta dados/ e são editados pelo painel (Pages CMS). O portal lê
+   esses arquivos ao abrir. Não é preciso mexer neste código.
    ========================================================= */
 const VALIDADE_DIAS = 60;
 const MOSTRAR_EXEMPLOS = false;
-const _hoje = new Date().toISOString().slice(0,10);
-const unidades = [
- {unidade:'sala',sala:'Sala 1204',andar:'12º andar',tipo:'aluguel',area:'42 m²',vagas:'1 vaga incluída',valor:'R$ 2.800/mês + condomínio',descricao:'Anúncio de exemplo. Sala com divisória, ar-condicionado e copa.',contato:'',atualizado:_hoje,exemplo:true},
- {unidade:'sala',sala:'Sala 708',andar:'7º andar',tipo:'venda',area:'65 m²',vagas:'2 vagas incluídas',valor:'R$ 480.000',descricao:'Anúncio de exemplo. Unidade de canto, piso elevado e banheiro privativo.',contato:'',atualizado:_hoje,exemplo:true},
- {unidade:'loja',sala:'Loja 03',andar:'Térreo',tipo:'ambos',area:'38 m²',vagas:'Sem vaga',valor:'R$ 2.300/mês ou R$ 310.000',descricao:'Anúncio de exemplo. Loja com vitrine para a rua interna.',contato:'',atualizado:_hoje,exemplo:true},
- {unidade:'vaga',sala:'Vaga 115',andar:'1º subsolo',tipo:'aluguel',area:'2,60 × 5,00 m',vagas:'',valor:'R$ 250/mês',descricao:'Anúncio de exemplo. Vaga avulsa, coberta.',contato:'',atualizado:_hoje,exemplo:true}
-];
+let unidades = [];
+let COMUNICADOS = [];
+const DATA_RE=/^\d{4}-\d{2}-\d{2}$/;
+const txt=v=>typeof v==='string'?v.trim():(typeof v==='number'?String(v):'');
+const hojeBR=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p};
+async function lerDados(nome){try{const r=await fetch('dados/'+nome+'.json',{cache:'no-cache',credentials:'same-origin'});if(!r.ok)return null;return await r.json()}catch(e){return null}}
+async function carregarDados(){
+ const [an,co,du,fe]=await Promise.all(['anuncios','comunicados','duvidas','feriados'].map(lerDados));
+ if(Array.isArray(an))unidades=an.filter(u=>u&&typeof u==='object').map(u=>({unidade:['sala','loja','vaga'].includes(u.unidade)?u.unidade:'sala',sala:txt(u.sala),andar:txt(u.andar),tipo:['aluguel','venda','ambos'].includes(u.tipo)?u.tipo:'aluguel',area:txt(u.area),vagas:u.unidade==='vaga'?'':txt(u.vagas),valor:txt(u.valor),descricao:txt(u.descricao),contato:txt(u.contato),atualizado:DATA_RE.test(txt(u.atualizado))?txt(u.atualizado):''})).filter(u=>u.sala&&u.atualizado);
+ if(Array.isArray(co))COMUNICADOS=co.filter(c=>c&&typeof c==='object').map(c=>({titulo:txt(c.titulo),data:DATA_RE.test(txt(c.data))?txt(c.data):'',texto:txt(c.texto),ate:DATA_RE.test(txt(c.ate))?txt(c.ate):''})).filter(c=>c.titulo&&c.texto).sort((a,b)=>b.data.localeCompare(a.data));
+ if(Array.isArray(du)){const l=du.filter(d=>d&&txt(d.pergunta)&&txt(d.resposta)).map(d=>[esc(txt(d.pergunta)),esc(txt(d.resposta))]);if(l.length)FAQ=l}
+ if(Array.isArray(fe)){const l=fe.map(f=>txt(f&&typeof f==='object'?f.data:f)).filter(d=>DATA_RE.test(d));if(l.length)FERIADOS=l}
+ indexar();
+ const k=location.hash.replace(/^#\/?/,'').split('/')[0];
+ if(['aluguel','duvidas','comunicados','unidades-disponiveis','perguntas-frequentes'].includes(k))render();else painel();
+}
+const comunicadosAtivos=()=>{const h=hojeBR();return COMUNICADOS.filter(c=>!c.ate||c.ate>=h)};
+function paginaComunicados(){const l=comunicadosAtivos();if(!l.length)return `<div class="empty"><b>Nenhum comunicado no momento</b>Os avisos oficiais da Administração aparecerão aqui.</div>`;
+ return l.map((c,i)=>`<section class="aviso" id="b${i}"><small>${c.data?data(c.data):''}</small><h2>${esc(c.titulo)}</h2>${c.texto.split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</section>`).join('')}
+
 
 /* =========================================================
    FUNCIONAMENTO
@@ -826,7 +837,7 @@ function corpo(k,o,sub){
   case'contatos':return paginaContatos();
   case'duvidas':return `<label class="sr" for="fq">Filtrar perguntas</label><input id="fq" class="faqsearch" type="search" placeholder="Filtrar perguntas" oninput="filtrarFaq(this.value)"><div id="faqList">${blocos(FAQ,isNaN(sub)?-1:+sub)}</div>`;
   case'privacidade':return blocosPrivacidade().map((b,i)=>`<section class="priv" id="b${i}"><h2>${b[0]}</h2>${b[1]}</section>`).join('')+`<p class="note">Resumo do Guia de Proteção de Dados Pessoais do condomínio, em vigor desde ${LGPD.vigencia} e revisado a cada 24 meses. Em caso de divergência, vale o guia oficial.</p>`;
-  case'comunicados':return `<div class="empty"><b>Nenhum comunicado no momento</b>Os avisos oficiais da Administração aparecerão aqui.</div>`;
+  case'comunicados':return paginaComunicados();
   case'aluguel':return paginaAluguel();
   default:{
    const abrir=isNaN(sub)?0:+sub;
@@ -929,7 +940,8 @@ function indexar(){IDX=[];
  Object.entries({...A,...EXTRAS}).forEach(([k,o])=>{IDX.push({t:o.t,d:o.d||o.intro,h:'#/'+k,ic:o.ic,g:'Assuntos',s:norm(o.t+' '+(o.d||'')+' '+o.intro)});
   (o.tipo==='privacidade'?blocosPrivacidade():(o.blocos||[])).forEach((b,i)=>IDX.push({t:b[0],d:o.t,h:'#/'+k+'/'+i,ic:o.ic,g:'Informações',s:norm(b[0]+' '+tirarTags(b[1]))}));
   (o.fatos||[]).forEach(f=>IDX.push({t:f[0]+': '+f[1],d:o.t,h:'#/'+k,ic:o.ic,g:'Informações',s:norm(f[0]+' '+f[1])}))});
- FAQ.forEach((f,i)=>IDX.push({t:f[0],d:'Dúvidas frequentes',h:'#/duvidas/'+i,ic:'help',g:'Dúvidas',s:norm(f[0]+' '+f[1])}));
+ FAQ.forEach((f,i)=>IDX.push({t:tirarTags(f[0]),d:'Dúvidas frequentes',h:'#/duvidas/'+i,ic:'help',g:'Dúvidas',s:norm(tirarTags(f[0])+' '+tirarTags(f[1]))}));
+ comunicadosAtivos().forEach((c,i)=>IDX.push({t:c.titulo,d:'Comunicados',h:'#/comunicados/'+i,ic:'mega',g:'Comunicados',s:norm(c.titulo+' '+c.texto)}));
  DOCS.forEach(d=>IDX.push({t:d[0],d:'Documentos',h:'#/documentos',ic:'file',g:'Documentos',s:norm(d[0]+' '+d[1])}));
 }
 const SUGESTOES=['#/taxas/0','#/servicos/1','#/cadastro/0','#/obras/0','#/contatos'];
@@ -950,7 +962,7 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;const digitando
  if(e.key==='Escape'){fecharBusca();fecharAssuntos();fecharAreas()}});
 
 /* ---------- Início da aplicação ---------- */
-montarInicio();indexar();window.addEventListener('hashchange',render);render();setInterval(painel,30000);
+montarInicio();indexar();window.addEventListener('hashchange',render);render();setInterval(painel,30000);carregarDados();
 </script>
 </body>
 </html>
