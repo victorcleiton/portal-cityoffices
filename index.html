@@ -729,14 +729,15 @@ async function lerDados(nome){try{const r=await fetch('dados/'+nome+'.json',{cac
 async function carregarDados(){
  const [an,co,du,fe]=await Promise.all(['anuncios','comunicados','duvidas','feriados'].map(lerDados));
  if(Array.isArray(an))unidades=an.filter(u=>u&&typeof u==='object').map(u=>({unidade:['sala','loja','vaga'].includes(u.unidade)?u.unidade:'sala',sala:txt(u.sala),andar:txt(u.andar),tipo:['aluguel','venda','ambos'].includes(u.tipo)?u.tipo:'aluguel',area:txt(u.area),vagas:u.unidade==='vaga'?'':txt(u.vagas),valor:txt(u.valor),descricao:txt(u.descricao),contato:txt(u.contato),atualizado:DATA_RE.test(txt(u.atualizado))?txt(u.atualizado):''})).filter(u=>u.sala&&u.atualizado);
- if(Array.isArray(co))COMUNICADOS=co.filter(c=>c&&typeof c==='object').map(c=>({titulo:txt(c.titulo),data:DATA_RE.test(txt(c.data))?txt(c.data):'',texto:txt(c.texto),ate:DATA_RE.test(txt(c.ate))?txt(c.ate):''})).filter(c=>c.titulo&&c.texto).sort((a,b)=>b.data.localeCompare(a.data));
+ if(Array.isArray(co))COMUNICADOS=co.filter(c=>c&&typeof c==='object').map(c=>({titulo:txt(c.titulo),data:DATA_RE.test(txt(c.data))?txt(c.data):'',texto:txt(c.texto),ate:DATA_RE.test(txt(c.ate))?txt(c.ate):'',dias:/^\d{1,3}$/.test(txt(c.duracao))?+txt(c.duracao):0})).filter(c=>c.titulo&&c.texto).sort((a,b)=>b.data.localeCompare(a.data));
  if(Array.isArray(du)){const l=du.filter(d=>d&&txt(d.pergunta)&&txt(d.resposta)).map(d=>[esc(txt(d.pergunta)),esc(txt(d.resposta))]);if(l.length)FAQ=l}
  if(Array.isArray(fe)){const l=fe.map(f=>txt(f&&typeof f==='object'?f.data:f)).filter(d=>DATA_RE.test(d));if(l.length)FERIADOS=l}
  indexar();
  const k=location.hash.replace(/^#\/?/,'').split('/')[0];
  if(['aluguel','duvidas','comunicados','unidades-disponiveis','perguntas-frequentes'].includes(k))render();else painel();
 }
-const comunicadosAtivos=()=>{const h=hojeBR();return COMUNICADOS.filter(c=>!c.ate||c.ate>=h)};
+const fimComunicado=c=>{if(c.dias&&c.data){const d=new Date(c.data+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+c.dias);return d.toISOString().slice(0,10)}return c.dias?'':''};
+const comunicadosAtivos=()=>{const h=hojeBR();return COMUNICADOS.filter(c=>{const f=c.dias?fimComunicado(c):'';return !f||f>h})};
 function paginaComunicados(){const l=comunicadosAtivos();if(!l.length)return `<div class="empty"><b>Nenhum comunicado no momento</b>Os avisos oficiais da Administração aparecerão aqui.</div>`;
  return l.map((c,i)=>`<section class="aviso" id="b${i}"><small>${c.data?data(c.data):''}</small><h2>${esc(c.titulo)}</h2>${c.texto.split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</section>`).join('')}
 
