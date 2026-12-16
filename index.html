@@ -444,6 +444,92 @@ a.fact b::after{content:" ›";color:var(--gold)}
 }
 @media print{.top,.tabbar,.foot,.areanav,.areasel,.next,.overlay,.sheet{display:none!important}.acc .body{display:block}}
 .aviso{background:#fff;border:1px solid var(--line,#e3e7ee);border-radius:14px;padding:18px 20px;margin:0 0 14px}.aviso small{color:#8a6d2b;font-weight:600}.aviso h2{margin:4px 0 8px;font-size:1.15rem}.aviso p{margin:0 0 8px}
+/* ---------- Formulários online ---------- */
+.fform [hidden],.freview[hidden],.fsec [hidden]{display:none!important}
+.ftop{display:flex;gap:12px;background:var(--goldbg);border:1px solid #ecdcbc;border-left:4px solid var(--gold);border-radius:var(--r);padding:14px 16px;margin:0 0 18px;font-size:14.5px;color:#4b3c1f}
+.ftop p{margin:0}.ftop svg.i{color:var(--gold);width:20px;height:20px;margin-top:1px}
+.ftop a{color:var(--navy2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fsec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px 10px;margin:0 0 14px}
+.fsec h2{margin:0 0 4px;font-size:18px;color:var(--navy)}
+.fsec h2 small{font-size:13px;font-weight:600;color:var(--muted);font-style:italic}
+.fsec fieldset.field{border:0;padding:0;min-width:0}
+.fsec legend{font-size:14px;font-weight:700;color:var(--navy);padding:0;margin-bottom:6px}
+.req{color:#b3402a}
+.fopts{display:flex;flex-wrap:wrap;gap:8px}
+.fopt{position:relative}
+.fopt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fopt span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px;font-weight:600;color:var(--navy);background:#fff;transition:border-color .15s,background .15s}
+.fopt input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.fopt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.fchecks .check{margin:6px 0}
+.fopc{font-weight:700;color:var(--navy2);margin:8px 0 2px}
+.fbol{margin:6px 0 0;font-size:13.5px}
+.fdica{color:var(--muted);font-size:13px}
+.fnota{font-size:13.5px;color:var(--muted);margin:8px 0 6px}
+.fav{margin:10px 0 6px}.fav a{color:var(--navy2);font-weight:700;text-decoration:underline}
+.field.err input,.field.err select,.field.err textarea{border-color:#c2412d;background:#fff7f5}
+.field.err .fopt span{border-color:#c2412d}
+.ferr{color:#b3402a;font-size:13px;font-weight:600}.ferr:empty{display:none}
+.vrow{border:1px solid var(--line);border-radius:10px;padding:10px 14px 4px;margin:0 0 12px;background:#fbfcfd}
+.vrow-h{display:flex;justify-content:space-between;align-items:center}
+.vrow-h b{color:var(--navy)}
+.vdel{border:0;background:none;color:#b3402a;font:inherit;font-size:14px;font-weight:600;padding:4px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px;font-size:14px;color:var(--muted)}
+.freview{background:#fff;border:2px solid var(--gold);border-radius:var(--r);padding:20px 22px;margin:22px 0 8px;scroll-margin-top:90px}
+.freview h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;color:var(--navy);font-size:20px}
+.freview h2 svg.i{color:var(--gold)}
+.fpassos{margin:8px 0 6px;padding:0;list-style:none;counter-reset:p}
+.fpassos > li{counter-increment:p;position:relative;padding:12px 0 14px 44px;border-top:1px solid var(--line)}
+.fpassos > li:first-child{border-top:0}
+.fpassos > li::before{content:counter(p);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.fpassos b{display:block;color:var(--navy);font-size:15.5px}
+.fpassos span{display:block;color:var(--muted);font-size:14px;margin:2px 0 10px}
+.fpassos ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:#3a495c}
+.fenvio{display:flex;flex-wrap:wrap;gap:8px}
+.flink{display:block;border:0;background:none;padding:6px 0;margin-top:6px;font:inherit;font-size:14px;font-weight:600;color:var(--navy2);text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer}
+a.docsend{text-decoration:none}
+@media (max-width:760px){.vgrid{grid-template-columns:1fr 1fr}.fsec{padding:16px 14px 8px}.fbar .btn{width:100%}.fenvio .btn{flex:1 1 100%}}
+@media (max-width:480px){.vgrid{grid-template-columns:1fr}}
+/* Escolha do e-mail */
+.esheet{position:fixed;inset:0;background:rgba(20,40,63,.45);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
+.esheet.on{display:flex}
+.esbox{position:relative;background:#fff;border-radius:16px;padding:22px;width:min(420px,100%);box-shadow:var(--shadow);animation:enter .2s ease both}
+.esbox h2{margin:0 0 4px;font-size:19px;color:var(--navy)}
+.esbox > p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.esx{position:absolute;right:10px;top:10px;border:0;background:none;color:var(--muted);padding:6px}
+.esopt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin:0 0 8px;font:inherit}
+.esopt:hover,.esopt:focus-visible{border-color:var(--navy3)}
+.esopt b{display:block;color:var(--navy);font-size:15.5px}.esopt span{color:var(--muted);font-size:13.5px}
+@media (max-width:600px){.esheet{align-items:flex-end;padding:0}.esbox{border-radius:16px 16px 0 0;width:100%;padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+/* PDF do formulário (impressão) */
+#printdoc{display:none}
+@media print{
+ @page{size:A4;margin:12mm 12mm 14mm}
+ body.imprimindo{background:#fff!important}
+ body.imprimindo > *:not(#printdoc){display:none!important}
+ body.imprimindo #printdoc{display:block}
+ .pdoc{font:9.5pt/1.35 Arial,Helvetica,sans-serif;color:#1f2d3d;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #d8dee6;padding-bottom:6px}
+ .ph img{height:40px;width:auto}.ph img:last-child{height:34px}
+ .ph div{text-align:center;flex:1}.ph b{display:block;font-size:9pt;color:#14283f}.ph span{display:block;font-size:7.5pt;color:#5f6f84}
+ .ptit{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 6px}
+ .ptit h1{margin:0;font-size:15pt;color:#14283f}.ptit span{font-size:8pt;color:#5f6f84}
+ .pnote{background:#fbf3e4;border-left:3px solid #b9985a;padding:5px 8px;font-size:8.5pt;margin:0 0 8px}
+ .ps{border:1px solid #d8dee6;border-radius:6px;padding:5px 8px 7px;margin:0 0 6px;break-inside:avoid}
+ .ps h2{margin:0 0 5px;font-size:11pt;color:#14283f}.ps h2 small{font-size:8pt;color:#5f6f84;font-weight:normal;font-style:italic}
+ .pg{width:100%;border-collapse:collapse}
+ .pg th,.pg td{border:1px solid #d8dee6;padding:3px 6px;text-align:left;vertical-align:top;font-size:9pt}
+ .pg th{background:#f4f6f9;color:#14283f;width:23%;font-weight:bold}
+ .pg td.pl span,.pg td.pr span{display:inline-block;margin:0 14px 2px 0}
+ .pg td.pc{font-size:8.5pt}
+ .pg td.pt{padding:0;border:0}
+ .pkeep{break-inside:avoid}
+ .pv{width:100%;border-collapse:collapse;table-layout:fixed}.pv th:nth-child(1){width:11%}.pv th:nth-child(2){width:12%}.pv th:nth-child(3){width:25%}.pv th:nth-child(4){width:11%}.pv th:nth-child(5){width:13%}.pv td:nth-child(5){white-space:nowrap}.pv th,.pv td{border:1px solid #d8dee6;padding:3px 5px;font-size:8.5pt;text-align:left}.pv th{background:#f4f6f9;color:#14283f}
+ .pn{font-size:7.5pt;font-style:italic;color:#5f6f84;margin:3px 0 0}
+ .plgpd{font-size:7.5pt;color:#5f6f84;margin:6px 0}
+ .pf{border-top:1px solid #d8dee6;margin-top:8px;padding-top:4px;text-align:center;font-size:7.5pt;color:#5f6f84}
+}
 </style>
 </head>
 <body>
@@ -576,13 +662,13 @@ const A = {
   ]},
  cadastro:{t:'Cadastro e acesso',ic:'idcard',d:'Ficha cadastral, visitantes e veículos',
   intro:'Quem ocupa uma sala precisa estar cadastrado na Administração.',
-  fatos:[['Ficha cadastral','Baixar formulário',PASTA_DOCS+'02_Ficha_Cadastral_CityOffices.pdf'],['Portão e entradas de vidro','Fecham às 22h (sáb. 18h)','#/cadastro/1'],['Mudou algum dado?','Avise em até 10 dias']],
+  fatos:[['Ficha cadastral','Preencher online','#/ficha-online'],['Portão e entradas de vidro','Fecham às 22h (sáb. 18h)','#/cadastro/1'],['Mudou algum dado?','Avise em até 10 dias']],
   blocos:[
-   ['Chegou agora ao prédio?',`<p>Preencha a Ficha Cadastral de Condôminos e entregue à Administração com os documentos pedidos no formulário.</p><p><a class="btn sm" href="${PASTA_DOCS}02_Ficha_Cadastral_CityOffices.pdf" target="_blank" rel="noopener">Baixar ficha cadastral</a> <button type="button" class="btn sm ghost" onclick="enviarForm('02_')">Enviar preenchida por e-mail</button></p>`],
+   ['Chegou agora ao prédio?',`<p>Preencha a Ficha Cadastral de Condôminos aqui no portal. No final você baixa o PDF no layout oficial e envia à Administração com os documentos pedidos.</p><p><a class="btn sm" href="#/ficha-online">Preencher ficha online</a> <a class="btn sm ghost" href="${PASTA_DOCS}02_Ficha_Cadastral_CityOffices.pdf" target="_blank" rel="noopener">Abrir em PDF</a></p>`],
    ['Horários do portão e das entradas',`<p>Valem para o portão da garagem e para as portas de vidro (blindex) das entradas do térreo e do semienterrado.</p><ul><li><b>Segunda a sexta:</b> fechados das 22h às 5h30.</li><li><b>Sábados:</b> fechados a partir das 18h até as 5h30.</li><li><b>Domingos e feriados:</b> fechados o dia todo.</li></ul><p>Com o portão e as entradas fechados, procure a recepção. Portaria 24 horas: ${tel(CONTATO.portaria)}.</p>`],
    ['Atualize seus dados',`<p>Mudanças de contato, empresa, ocupantes ou veículos devem ser comunicadas em até 10 dias.</p>`],
    ['Visitantes e prestadores',`<p>São identificados na recepção e só sobem com autorização do condômino. Vale para vendedores, entregadores e prestadores de serviço.</p>`],
-   ['Veículos e garagem',`<ul><li>Quem usa vaga, vinculada à unidade ou alugada, preenche o <a href="${PASTA_DOCS}02A_Cadastro_Veiculos_Vagas_CityOffices.pdf" target="_blank" rel="noopener">Cadastro de Veículos e Vagas</a>.</li><li>Pintura, numeração e identificação da vaga seguem o <a href="${PASTA_DOCS}10_Padrao_Vagas_Garagem_CityOffices.pdf" target="_blank" rel="noopener">Padrão de Vagas de Garagem</a> (Documento 10).</li><li>Velocidade máxima de 10 km/h, com farol baixo.</li><li>TAG, reconhecimento facial e estacionamento rotativo: confirme as regras com a Administração.</li></ul>`],
+   ['Veículos e garagem',`<ul><li>Quem usa vaga, vinculada à unidade ou alugada, preenche o <a href="#/veiculos-online">Cadastro de Veículos e Vagas online</a> (ou <a href="${PASTA_DOCS}02A_Cadastro_Veiculos_Vagas_CityOffices.pdf" target="_blank" rel="noopener">em PDF</a>).</li><li>Pintura, numeração e identificação da vaga seguem o <a href="${PASTA_DOCS}10_Padrao_Vagas_Garagem_CityOffices.pdf" target="_blank" rel="noopener">Padrão de Vagas de Garagem</a> (Documento 10).</li><li>Velocidade máxima de 10 km/h, com farol baixo.</li><li>TAG, reconhecimento facial e estacionamento rotativo: confirme as regras com a Administração.</li></ul>`],
    ['Carga e descarga',`<p>Use apenas os locais e horários autorizados, sem bloquear passagens, equipamentos ou rotas de emergência.</p>`]
   ]},
  servicos:{t:'Serviços',ic:'bolt',d:'Ar-condicionado, energia, água e internet',
@@ -611,7 +697,7 @@ const A = {
    ['Antes de começar',`<p>A Administração passa as orientações para a sua obra. Algumas intervenções exigem projeto, que precisa ser aprovado pelo condomínio.</p>`],
    ['Salas',`<ul><li>Portas de vidro recebem película jateada na face interna.</li><li>Logomarca na porta, só em jateado e sem cores.</li></ul>`],
    ['Lojas',`<ul><li>Os vidros internos podem receber adesivos.</li><li>Os vidros verdes só podem ser trocados por transparentes junto com a adesivação. Sem adesivo, mantêm-se os verdes.</li><li>Letreiros nas fachadas não são permitidos.</li></ul>`],
-   ['Padrões oficiais',`<ul><li><a href="${PASTA_DOCS}05_Obras_Reformas_Mudancas_CityOffices.pdf" target="_blank" rel="noopener">Obras, Reformas e Mudanças</a> (Documento 05)</li><li><a href="${PASTA_DOCS}06_Padrao_Placa_Identificacao_Sala_CityOffices.pdf" target="_blank" rel="noopener">Placa de identificação da sala</a> (Documento 06)</li><li><a href="${PASTA_DOCS}07_Padrao_Portas_Salas_CityOffices.pdf" target="_blank" rel="noopener">Portas das salas</a> (Documento 07): alisar de madeira ou portal metálico preto</li><li><a href="${PASTA_DOCS}08_Padrao_Adesivos_Unidades_CityOffices.pdf" target="_blank" rel="noopener">Adesivos e jateado</a> (Documento 08)</li><li><a href="${PASTA_DOCS}10_Padrao_Vagas_Garagem_CityOffices.pdf" target="_blank" rel="noopener">Vagas de garagem</a> (Documento 10)</li></ul><p>Obras que exigem projeto: entregue o <a href="${PASTA_DOCS}09_Parecer_Obras_Reformas_CityOffices.pdf" target="_blank" rel="noopener">Parecer Técnico</a> (Documento 09) junto com os projetos.</p>`],
+   ['Padrões oficiais',`<ul><li><a href="${PASTA_DOCS}05_Obras_Reformas_Mudancas_CityOffices.pdf" target="_blank" rel="noopener">Obras, Reformas e Mudanças</a> (Documento 05)</li><li><a href="${PASTA_DOCS}06_Padrao_Placa_Identificacao_Sala_CityOffices.pdf" target="_blank" rel="noopener">Placa de identificação da sala</a> (Documento 06)</li><li><a href="${PASTA_DOCS}07_Padrao_Portas_Salas_CityOffices.pdf" target="_blank" rel="noopener">Portas das salas</a> (Documento 07): alisar de madeira ou portal metálico preto</li><li><a href="${PASTA_DOCS}08_Padrao_Adesivos_Unidades_CityOffices.pdf" target="_blank" rel="noopener">Adesivos e jateado</a> (Documento 08)</li><li><a href="${PASTA_DOCS}10_Padrao_Vagas_Garagem_CityOffices.pdf" target="_blank" rel="noopener">Vagas de garagem</a> (Documento 10)</li></ul><p>Obras que exigem projeto: faça o <a href="#/obra-online">pedido de obra online</a> (Parecer Técnico, Documento 09) e envie junto com os projetos. Também há a versão <a href="${PASTA_DOCS}09_Parecer_Obras_Reformas_CityOffices.pdf" target="_blank" rel="noopener">em PDF</a>.</p>`],
    ['Barulho e mudanças',`<p>As Normas Internas restringem obras ruidosas no horário comercial e exigem agendamento prévio de mudanças. Confira os horários no documento oficial.</p>`]
   ]},
  regras:{t:'Regras do prédio',ic:'book',d:'Resumo das Normas Internas',
@@ -658,6 +744,9 @@ const EXTRAS = {
  contatos:{t:'Contatos',ic:'phone',intro:'Canais oficiais de atendimento do condomínio.',tipo:'contatos'},
  duvidas:{t:'Dúvidas frequentes',ic:'help',intro:'Respostas rápidas para as perguntas mais comuns.',tipo:'duvidas'},
  comunicados:{t:'Comunicados',ic:'mega',intro:'Avisos oficiais da Administração.',tipo:'comunicados'},
+ 'ficha-online':{t:'Ficha Cadastral online',ic:'idcard',d:'Preencha e envie sem imprimir',intro:'Cadastro de proprietários, locatários e empresas das unidades (Documento 02). Preencha aqui, baixe o PDF e envie à Administração.',tipo:'form',form:'ficha'},
+ 'veiculos-online':{t:'Cadastro de Veículos online',ic:'key',d:'Veículos e vagas de garagem',intro:'Para unidades com vaga vinculada ou alugada (Documento 02-A). Preencha aqui, baixe o PDF e envie à Administração.',tipo:'form',form:'veiculos'},
+ 'obra-online':{t:'Pedido de obra online',ic:'tool',d:'Parecer Técnico de obras e reformas',intro:'Pedido de autorização de obras e reformas (Documento 09). A obra só começa depois do parecer favorável.',tipo:'form',form:'obra'},
  privacidade:{t:'Política de Privacidade',ic:'shield',d:'Como o condomínio trata seus dados pessoais (LGPD)',intro:'Como o condomínio trata os dados pessoais de condôminos, ocupantes e visitantes, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).',tipo:'privacidade'}
 };
 /* Endereços antigos continuam funcionando */
@@ -665,13 +754,13 @@ const ALIAS = {'conheca-o-condominio':'condominio','administracao':'condominio',
 
 const DOCS = [
  ['Manual de Boas-Vindas','Orientações e informações úteis do condomínio','01_Manual_Boas_Vindas_CityOffices.pdf','PDF','Comece por aqui'],
- ['Ficha Cadastral de Condôminos','Preencha e entregue à Administração','02_Ficha_Cadastral_CityOffices.pdf','PDF','Cadastro'],
+ ['Ficha Cadastral de Condôminos','Preencha online ou em PDF','02_Ficha_Cadastral_CityOffices.pdf','PDF','Cadastro'],
  ['Cadastro de Veículos e Vagas','Só para unidades com vaga vinculada ou alugada','02A_Cadastro_Veiculos_Vagas_CityOffices.pdf','PDF','Cadastro'],
  ['Normas e Regras Internas','Texto oficial das regras do prédio','04_Normas_Regras_Internas_CityOffices.pdf','PDF','Regras do prédio'],
  ['Guia de Descarte de Resíduos','Como separar e onde descartar o lixo','12_Guia_Descarte_Residuos_CityOffices.pdf','PDF','Regras do prédio'],
  ['Instalação de Internet','Procedimento para levar internet à sua unidade','13_Instalacao_Internet_CityOffices.pdf','PDF','Regras do prédio'],
  ['Obras, Reformas e Mudanças','Regras e documentos exigidos','05_Obras_Reformas_Mudancas_CityOffices.pdf','PDF','Obras e padrões'],
- ['Parecer Técnico de Obras','Entregue junto com os projetos da obra','09_Parecer_Obras_Reformas_CityOffices.pdf','PDF','Obras e padrões'],
+ ['Parecer Técnico de Obras','Pedido de obra, online ou em PDF','09_Parecer_Obras_Reformas_CityOffices.pdf','PDF','Obras e padrões'],
  ['Padrão de Placa de Identificação','Modelo da placa das salas','06_Padrao_Placa_Identificacao_Sala_CityOffices.pdf','PDF','Obras e padrões'],
  ['Padrão das Portas das Salas','Projetos 1 (madeira) e 2 (portal metálico preto)','07_Padrao_Portas_Salas_CityOffices.pdf','PDF','Obras e padrões'],
  ['Padrão de Adesivos','Jateado nas salas e adesivos nas lojas','08_Padrao_Adesivos_Unidades_CityOffices.pdf','PDF','Obras e padrões'],
@@ -690,14 +779,13 @@ const ENVIO = {
 function chaveEnvio(arq){return Object.keys(ENVIO).find(k=>arq.startsWith(k))}
 function enviarForm(k){const e=ENVIO[k];if(!e)return;const para=e.dpo&&LGPD.encarregado.email?LGPD.encarregado.email:CONTATO.email;
  const corpo=['Olá,','','Segue em anexo: '+e.assunto.toLowerCase()+'.','','Nome:','Unidade:','Telefone:','','Anexos (inclua antes de enviar):',...e.anexos.map(a=>'- '+a),'','Enviado a partir do Portal do Condômino City Offices.'].join('\n');
- location.href='mailto:'+para+'?subject='+encodeURIComponent(e.assunto+' | City Offices')+'&body='+encodeURIComponent(corpo);
- toast('Seu e-mail foi aberto. Anexe o formulário preenchido antes de enviar.')}
+ escolherEmail(para,e.assunto+' | City Offices',corpo,'E-mail aberto. Anexe o formulário preenchido antes de enviar.')}
 
 let FAQ = [
  ['Como consigo a segunda via do boleto?',`Com a TCA Condomínios, pelo ${CONTATO.tca.rot}.`],
  ['Qual é o vencimento? Há desconto?','Vence no dia 5 de cada mês. Pagando até o dia 1º, você tem desconto.'],
  ['Posso usar o ar-condicionado fora do horário?',`Sim. A central funciona de segunda a sexta, das 6h às 22h. Para horário extra, peça por e-mail (${CONTATO.email}) com 24 horas de antecedência.`],
- ['Como faço meu cadastro?','Preencha a Ficha Cadastral (em Documentos) e entregue à Administração com os documentos pedidos.'],
+ ['Como faço meu cadastro?','Preencha a Ficha Cadastral online (em Cadastro e acesso), baixe o PDF e envie à Administração com os documentos pedidos.'],
  ['Preciso contratar água?','Não. As salas já estão abastecidas e a água é paga junto com a cota condominial.'],
  ['Como peço a ligação de energia?','Nas agências da Neoenergia ou nos postos Na Hora, com CPF, RG e o comprovante de posse do imóvel. A instalação é gratuita e sai em até 5 dias úteis.'],
  ['Posso fazer obras na minha sala?','Sim, mas fale antes com a Administração. Algumas obras exigem projeto aprovado pelo condomínio.'],
@@ -751,7 +839,7 @@ const norm = v => String(v??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/
 const tirarTags = h => String(h).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const info = k => A[k]||EXTRAS[k];
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),3800)}
-function abrirEmail(assunto,corpo){location.href='mailto:'+CONTATO.email+'?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(corpo)}
+function abrirEmail(assunto,corpo,dica){escolherEmail(CONTATO.email,assunto,corpo,dica)}
 
 /* ---------- Início ---------- */
 function montarInicio(){
@@ -830,11 +918,13 @@ document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#v
 function navProx(k){const i=ORDEM.indexOf(k);if(i<0)return'';const a=ORDEM[(i-1+ORDEM.length)%ORDEM.length],b=ORDEM[(i+1)%ORDEM.length];return `<nav class="next" aria-label="Navegar entre assuntos"><a href="#/${a}"><small>Anterior</small><b>${A[a].t}</b></a><a href="#/${b}"><small>Próximo</small><b>${A[b].t}</b></a></nav>`}
 function blocos(lista,abrir){return lista.map((b,i)=>`<details class="acc" id="b${i}"${i===abrir?' open':''}><summary>${b[0]}<span class="chev">${ic('chev')}</span></summary><div class="body">${b[1]}</div></details>`).join('')}
 
-function docLink(d){const k=chaveEnvio(d[2]);const a=docA(d);return k?`<div class="docwrap">${a}<button type="button" class="docsend" onclick="enviarForm('${k}')">${ic('mail')}Enviar preenchido por e-mail</button></div>`:a}
+const DOC_ONLINE={'02_':'ficha-online','02A_':'veiculos-online','09_':'obra-online'};
+function docLink(d){const on=Object.keys(DOC_ONLINE).filter(p=>d[2].startsWith(p)).sort((a,b)=>b.length-a.length)[0];if(on)return `<div class="docwrap">${docA(d)}<a class="docsend" href="#/${DOC_ONLINE[on]}">${ic('file')}Preencher online</a></div>`;const k=chaveEnvio(d[2]);const a=docA(d);return k?`<div class="docwrap">${a}<button type="button" class="docsend" onclick="enviarForm('${k}')">${ic('mail')}Enviar preenchido por e-mail</button></div>`:a}
 function docA(d){return `<a class="doc" href="${PASTA_DOCS}${d[2]}" ${d[3]==='DOCX'?'download':'target="_blank" rel="noopener"'}><span class="ext">${d[3]}</span><div><b>${d[0]}</b><span>${d[1]}</span></div><span class="dl">${ic('download')}<span>${d[3]==='DOCX'?'Baixar':'Abrir'}</span></span></a>`}
 function corpo(k,o,sub){
  switch(o.tipo){
-  case'documentos':return [...new Set(DOCS.map(d=>d[4]))].map(g=>`<h2 class="docgroup">${g}</h2><div class="docgrid">${DOCS.filter(d=>d[4]===g).map(docLink).join('')}</div>`).join('')+`<div class="alert">${ic('info')}<div><b>Convenção do Condomínio e ata da última assembleia:</b> solicite uma cópia à Administração pelo ${tel(CONTATO.adm)} ou por ${mail('Pedido de cópia: Convenção e ata da última assembleia')}.</div></div><p class="note">Os formulários estão em PDF para imprimir, preencher e entregar à Administração. Documentos internos, prestação de contas e atas são tratados diretamente com a Administração.</p>`;
+  case'documentos':return [...new Set(DOCS.map(d=>d[4]))].map(g=>`<h2 class="docgroup">${g}</h2><div class="docgrid">${DOCS.filter(d=>d[4]===g).map(docLink).join('')}</div>`).join('')+`<div class="alert">${ic('info')}<div><b>Convenção do Condomínio e ata da última assembleia:</b> solicite uma cópia à Administração pelo ${tel(CONTATO.adm)} ou por ${mail('Pedido de cópia: Convenção e ata da última assembleia')}.</div></div><p class="note">A Ficha Cadastral, o Cadastro de Veículos e o Pedido de obra podem ser preenchidos online. Os demais formulários estão em PDF para imprimir, preencher e entregar à Administração. Documentos internos, prestação de contas e atas são tratados diretamente com a Administração.</p>`;
+  case'form':return paginaForm(o.form);
   case'contatos':return paginaContatos();
   case'duvidas':return `<label class="sr" for="fq">Filtrar perguntas</label><input id="fq" class="faqsearch" type="search" placeholder="Filtrar perguntas" oninput="filtrarFaq(this.value)"><div id="faqList">${blocos(FAQ,isNaN(sub)?-1:+sub)}</div>`;
   case'privacidade':return blocosPrivacidade().map((b,i)=>`<section class="priv" id="b${i}"><h2>${b[0]}</h2>${b[1]}</section>`).join('')+`<p class="note">Resumo do Guia de Proteção de Dados Pessoais do condomínio, em vigor desde ${LGPD.vigencia} e revisado a cada 24 meses. Em caso de divergência, vale o guia oficial.</p>`;
@@ -885,7 +975,7 @@ function paginaContatos(){
 function ajustaContato(t){const pr=t==='Prestador';$('#c_empF').style.display=pr?'':'none';$('#c_emp').required=pr;$('#c_sala').required=t==='Sala'||t==='Loja';
  $('#c_salaL').textContent=pr?'Unidade atendida (opcional)':t==='Loja'?'Número da loja':t==='Sala'?'Número da sala':'Número da unidade';$('#c_sala').placeholder=t==='Loja'?'Ex.: Loja 03':'Ex.: Sala 1204'}
 function enviarContato(f){const v=id=>f.querySelector('#'+id).value.trim();const t=v('c_tipo');const quem=t==='Prestador'?'Prestador de serviço':'Ocupante de '+t.toLowerCase();
- abrirEmail(v('c_ass')+' | Portal City Offices',['Nome: '+v('c_nome'),'Escreve como: '+quem,...(t==='Prestador'?['Empresa: '+(v('c_emp')||'-'),'Unidade atendida: '+(v('c_sala')||'-')]:[(t==='Loja'?'Loja: ':'Sala: ')+(v('c_sala')||'-')]),'',v('c_msg')].join('\n'));toast('Seu e-mail foi aberto com a mensagem pronta.')}
+ abrirEmail(v('c_ass')+' | Portal City Offices',['Nome: '+v('c_nome'),'Escreve como: '+quem,...(t==='Prestador'?['Empresa: '+(v('c_emp')||'-'),'Unidade atendida: '+(v('c_sala')||'-')]:[(t==='Loja'?'Loja: ':'Sala: ')+(v('c_sala')||'-')]),'',v('c_msg')].join('\n'),'E-mail aberto com a mensagem pronta.')}
 
 /* ---------- Aluguel e venda ---------- */
 let filtro='todos',termo='';
@@ -923,7 +1013,7 @@ function listarUnidades(){const el=$('#ulist');if(!el)return;const q=norm(termo)
  const l=ativos().filter(u=>(filtro==='todos'||u.tipo===filtro||u.tipo==='ambos')&&(filtroU==='todas'||(u.unidade||'sala')===filtroU)&&(!q||norm([u.sala,u.andar,u.descricao].join(' ')).includes(q)));
  $('#ucount').textContent=l.length===1?'1 unidade':l.length+' unidades';
  el.innerHTML=l.length?`<div class="units">${l.map(u=>{const i=unidades.indexOf(u);return `<article class="unit"><div class="uh"><div><h3>${esc(u.sala)}</h3><small>${esc(u.andar)}</small></div><div>${u.exemplo?'<span class="tag exemplo">Exemplo</span> ':''}<span class="tag un">${ROTU[u.unidade||'sala']}</span> <span class="tag ${esc(u.tipo)}">${rot[u.tipo]||esc(u.tipo)}</span></div></div><div class="price">${esc(u.valor)}</div><div class="specs"><span><b>${esc(u.area)}</b></span>${u.vagas?`<span><b>${esc(u.vagas)}</b></span>`:''}</div><p>${esc(u.descricao)}</p><div class="ufoot"><span>${u.contato?'Contato: '+esc(u.contato):'Contato via Administração'}<br>Atualizado em ${data(u.atualizado)}</span><button class="btn sm" onclick="interesse(${i})">Tenho interesse</button></div></article>`}).join('')}</div>`:(ativos().length?`<div class="empty"><b>Nenhuma unidade com esse filtro</b>Tente outro filtro ou limpe a busca.</div>`:`<div class="empty"><b>Nenhuma unidade anunciada no momento</b>Tem uma sala, loja ou vaga para alugar ou vender? Use o formulário "Quer anunciar sua unidade?" logo abaixo.</div>`)}
-function interesse(i){const u=unidades[i];const para=u.contato&&u.contato.includes('@')?u.contato.trim():CONTATO.email;location.href='mailto:'+para+'?subject='+encodeURIComponent('Interesse na '+u.sala+' | City Offices')+'&body='+encodeURIComponent('Olá,\n\nTenho interesse na '+u.sala+' ('+u.andar+'), anunciada no Portal do Condômino City Offices.\n\nNome:\nTelefone:\n')}
+function interesse(i){const u=unidades[i];const para=u.contato&&u.contato.includes('@')?u.contato.trim():CONTATO.email;escolherEmail(para,'Interesse na '+u.sala+' | City Offices','Olá,\n\nTenho interesse na '+u.sala+' ('+u.andar+'), anunciada no Portal do Condômino City Offices.\n\nNome:\nTelefone:\n')}
 const COMPROVANTE={'Proprietário(a)':'Anexe a escritura, a matrícula do imóvel ou o contrato de compra e venda.','Procurador(a)':'Anexe a procuração com poderes para alugar ou vender e o documento com foto do proprietário.','Imobiliária autorizada':'Anexe o contrato de administração ou a autorização assinada pelo proprietário e o CNPJ/CRECI da imobiliária.'};
 function dicaComprovante(v){const t=$('#i_compTxt');if(t)t.textContent=COMPROVANTE[v]||'Escolha acima se você é proprietário, procurador ou imobiliária para ver qual documento anexar.'}
 function ajustaUnidade(v){const vaga=v==='Vaga de garagem';
@@ -932,8 +1022,7 @@ function ajustaUnidade(v){const vaga=v==='Vaga de garagem';
  $('#i_areaL').textContent=vaga?'Localização e tamanho':'Área';$('#i_area').placeholder=vaga?'Ex.: 1º subsolo, coberta':'Ex.: 42 m²';
  $('#i_vgF').style.display=vaga?'none':'';$('#i_vg').required=!!v&&!vaga;if(vaga)$('#i_vg').value=''}
 function enviarIndicacao(f){const v=id=>(f.querySelector('#'+id).value||'').trim()||'-';
- abrirEmail('Anúncio: '+v('i_un')+' '+v('i_sala')+' ('+v('i_tipo')+')',['Indicação de unidade | Portal City Offices','','Responsável: '+v('i_nome'),'Vínculo: '+v('i_vinc'),'Tipo de unidade: '+v('i_un'),'Identificação: '+v('i_sala'),'Finalidade: '+v('i_tipo'),'Valor: '+v('i_valor'),(v('i_un')==='Vaga de garagem'?'Localização e tamanho: ':'Área: ')+v('i_area'),...(v('i_un')==='Vaga de garagem'?[]:['Vaga de garagem incluída: '+v('i_vg')]),'Contato para interessados: '+v('i_cont'),'Mostrar contato no anúncio: '+(f.querySelector('#i_exib').checked?'Sim':'Não'),'','Descrição: '+v('i_desc'),'','Declaração de autorização: confirmada.','','Comprovante anexado: '+(COMPROVANTE[f.querySelector('#i_vinc').value]||'-')].join('\n'));
- toast('Seu e-mail foi aberto. Anexe o comprovante antes de enviar.')}
+ abrirEmail('Anúncio: '+v('i_un')+' '+v('i_sala')+' ('+v('i_tipo')+')',['Indicação de unidade | Portal City Offices','','Responsável: '+v('i_nome'),'Vínculo: '+v('i_vinc'),'Tipo de unidade: '+v('i_un'),'Identificação: '+v('i_sala'),'Finalidade: '+v('i_tipo'),'Valor: '+v('i_valor'),(v('i_un')==='Vaga de garagem'?'Localização e tamanho: ':'Área: ')+v('i_area'),...(v('i_un')==='Vaga de garagem'?[]:['Vaga de garagem incluída: '+v('i_vg')]),'Contato para interessados: '+v('i_cont'),'Mostrar contato no anúncio: '+(f.querySelector('#i_exib').checked?'Sim':'Não'),'','Descrição: '+v('i_desc'),'','Declaração de autorização: confirmada.','','Comprovante anexado: '+(COMPROVANTE[f.querySelector('#i_vinc').value]||'-')].join('\n'),'E-mail aberto. Anexe o comprovante antes de enviar.')}
 
 /* ---------- Busca ---------- */
 let IDX=[],sel=0,res=[];
@@ -961,6 +1050,324 @@ function fecharAssuntos(){$('#sheet').classList.remove('on');document.body.style
 document.addEventListener('keydown',e=>{const t=e.target.tagName;const digitando=/INPUT|TEXTAREA|SELECT/.test(t);
  if((e.key==='/'&&!digitando)||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();abrirBusca()}
  if(e.key==='Escape'){fecharBusca();fecharAssuntos();fecharAreas()}});
+
+/* =========================================================
+   FORMULÁRIOS ONLINE (Documentos 02, 02-A e 09)
+   A pessoa preenche no portal, gera o PDF no layout oficial e
+   envia pelo e-mail que preferir. Nada fica guardado no portal:
+   os dados vivem só na memória desta aba até ela ser fechada.
+   ========================================================= */
+const MKB_LOGO='data:image/png;base64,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';
+const OCUP=['Proprietário(a)','Locatário(a)','Administrador(a)'];
+const FORMS={
+ ficha:{doc:'02',rota:'ficha-online',arquivo:'02_Ficha_Cadastral_CityOffices.pdf',titulo:'Ficha Cadastral de Condôminos',curto:'Ficha Cadastral',
+  assunto:v=>'Ficha Cadastral | '+(v.unidade||'')+' | City Offices',
+  secoes:[
+   {t:'1. Ocupação',campos:[
+    {k:'ocupante',l:'Ocupante',tipo:'radio',op:OCUP,req:1,w:'full'},
+    {k:'vaga',l:'Utiliza vaga de garagem?',tipo:'radio',op:['Não','Sim, vinculada à unidade','Sim, vaga alugada'],req:1,w:'full'}],
+    aviso:v=>/^Sim/.test(v.vaga||'')?'Quem usa vaga também preenche o <a href="#/veiculos-online">Cadastro de Veículos e Vagas</a>. Os dados da unidade já vão preenchidos.':''},
+   {t:'2. Dados da unidade',campos:[{k:'unidade',l:'Número da unidade',tipo:'text',req:1,ph:'Ex.: Sala 1204'}]},
+   {t:'3. Dados do proprietário(a)',campos:[
+    {k:'p_nome',l:'Nome completo',tipo:'text',req:1,w:'full',ac:'name'},
+    {k:'p_cpf',l:'CPF',tipo:'cpf',req:1},{k:'p_rg',l:'RG / Órgão exp.',tipo:'text'},
+    {k:'p_tel',l:'Telefone fixo',tipo:'tel'},{k:'p_cel',l:'Celular / WhatsApp',tipo:'tel',req:1},
+    {k:'p_em1',l:'E-mail principal',tipo:'email',req:1,boleto:'p_b1'},{k:'p_em2',l:'E-mail secundário',tipo:'email',boleto:'p_b2'},
+    {k:'p_end',l:'Endereço residencial',tipo:'text',w:'full'},
+    {k:'p_bai',l:'Bairro',tipo:'text'},{k:'p_cid',l:'Cidade/UF',tipo:'text',ph:'Ex.: Brasília/DF'},{k:'p_cep',l:'CEP',tipo:'cep'}]},
+   {t:'4. Dados do locatário(a)',opc:'Preencher dados do locatário',auto:v=>v.ocupante==='Locatário(a)',campos:[
+    {k:'l_nome',l:'Nome completo',tipo:'text',req:1,w:'full'},
+    {k:'l_cpf',l:'CPF',tipo:'cpf',req:1},{k:'l_rg',l:'RG / Órgão exp.',tipo:'text'},
+    {k:'l_cel',l:'Celular / WhatsApp',tipo:'tel',req:1},
+    {k:'l_em1',l:'E-mail principal',tipo:'email',req:1,boleto:'l_b1'},{k:'l_em2',l:'E-mail secundário',tipo:'email',boleto:'l_b2'}]},
+   {t:'5. Dados da empresa',opc:'Preencher dados da empresa',campos:[
+    {k:'e_razao',l:'Razão social',tipo:'text',req:1,w:'full'},
+    {k:'e_fant',l:'Nome fantasia',tipo:'text'},{k:'e_cnpj',l:'CNPJ',tipo:'cnpj',req:1},
+    {k:'e_rep',l:'Representante legal',tipo:'text'},{k:'e_cel',l:'Celular',tipo:'tel'},
+    {k:'e_tel',l:'Telefone comercial',tipo:'tel'},
+    {k:'e_em1',l:'E-mail principal',tipo:'email',boleto:'e_b1'},{k:'e_em2',l:'E-mail secundário',tipo:'email',boleto:'e_b2'}],
+    nota:'Marque "Boleto neste e-mail" no e-mail que deve receber a taxa condominial.'},
+   {t:'6. Em caso de emergência',campos:[
+    {k:'u_nome',l:'Nome completo',tipo:'text'},{k:'u_cel',l:'Celular / WhatsApp',tipo:'tel'}]},
+   {t:'7. Imobiliária / administradora',opc:'Preencher dados da imobiliária',campos:[
+    {k:'i_nome',l:'Nome da administradora',tipo:'text',req:1},{k:'i_rep',l:'Representante legal',tipo:'text'},
+    {k:'i_tel',l:'Telefone / celular',tipo:'tel'},{k:'i_em',l:'E-mail',tipo:'email'}]},
+   {t:'8. Documentos que vou anexar',campos:[
+    {k:'docs',l:'Marque os documentos que você vai anexar ao e-mail',tipo:'checks',w:'full',op:['Escritura ou contrato de compra e venda (proprietário)','RG/CPF do proprietário(a)','Contrato de locação vigente (locatário)','RG/CPF do locatário(a)','Cartão CNPJ (empresa)']}]},
+   {t:'9. Declarações',campos:[
+    {k:'d1',l:'Declaro ter conhecimento e que cumprirei a Convenção do Condomínio e o Regimento Interno.',tipo:'check',req:1,w:'full'},
+    {k:'d2',l:'Autorizo o uso dos dados aqui informados exclusivamente para fins de cadastro e controle de acesso deste condomínio.',tipo:'check',req:1,w:'full'},
+    {k:'d3',l:'Comprometo-me a comunicar ao síndico/administração qualquer alteração nos dados cadastrais em até 10 dias úteis.',tipo:'check',req:1,w:'full'},
+    {k:'assina',l:'Nome de quem preenche',tipo:'text',req:1,w:'full',ac:'name',dica:'Vale como identificação de quem enviou. Se a Administração pedir assinatura, assine o PDF (por exemplo, pelo gov.br).'}]}],
+  anexos:v=>['PDF do formulário preenchido',...(v.docs||[])]},
+
+ veiculos:{doc:'02-A',rota:'veiculos-online',arquivo:'02A_Cadastro_Veiculos_Vagas_CityOffices.pdf',titulo:'Cadastro de Veículos e Vagas',curto:'Cadastro de Veículos',
+  assunto:v=>'Cadastro de Veículos e Vagas | '+(v.unidade||'')+' | City Offices',
+  secoes:[
+   {t:'1. Unidade e responsável',campos:[
+    {k:'unidade',l:'Número da unidade',tipo:'text',req:1,ph:'Ex.: Sala 1204'},
+    {k:'resp',l:'O responsável é',tipo:'radio',op:['Proprietário(a)','Locatário(a)','Empresa'],req:1},
+    {k:'nome',l:'Nome do responsável',tipo:'text',req:1,w:'full',ac:'name'},
+    {k:'cpf',l:'CPF',tipo:'cpf',req:1},{k:'cel',l:'Celular / WhatsApp',tipo:'tel',req:1},
+    {k:'email',l:'E-mail',tipo:'email',w:'full'}]},
+   {t:'2. Vaga de garagem',campos:[
+    {k:'situacao',l:'Situação da vaga',tipo:'radio',op:['Vinculada à unidade','Alugada'],req:1,w:'full'},
+    {k:'nvagas',l:'Nº da(s) vaga(s)',tipo:'text',req:1,ph:'Ex.: 115 e 116'},
+    {k:'qtd',l:'Quantidade de vagas',tipo:'number',req:1,min:1,max:6},
+    {k:'c_un',l:'Unidade que cede a vaga',tipo:'text',req:1,show:v=>v.situacao==='Alugada'},
+    {k:'c_nome',l:'Nome de quem cede',tipo:'text',req:1,show:v=>v.situacao==='Alugada'},
+    {k:'c_cel',l:'Celular / WhatsApp de quem cede',tipo:'tel',show:v=>v.situacao==='Alugada'},
+    {k:'c_ini',l:'Início da locação',tipo:'date',req:1,show:v=>v.situacao==='Alugada'},
+    {k:'c_fim',l:'Término da locação',tipo:'date',show:v=>v.situacao==='Alugada',depois:'c_ini'}]},
+   {t:'3. Veículos',campos:[{k:'veic',tipo:'linhas',w:'full',max:6}],
+    nota:'Cadastro limitado ao número de vagas da unidade. Veículos não cadastrados não terão acesso.'},
+   {t:'4. Documentos e declarações',campos:[
+    {k:'a1',l:'Vou anexar o documento (CRLV) de cada veículo',tipo:'check',w:'full'},
+    {k:'a2',l:'Vou anexar o contrato ou termo de locação da vaga',tipo:'check',w:'full',show:v=>v.situacao==='Alugada'},
+    {k:'d1',l:'Declaro que as informações acima são verdadeiras e que cumprirei as regras de uso da garagem do Regimento Interno.',tipo:'check',req:1,w:'full'},
+    {k:'d2',l:'Comprometo-me a comunicar à Administração qualquer troca de veículo, de vaga ou o fim da locação.',tipo:'check',req:1,w:'full'},
+    {k:'assina',l:'Nome de quem preenche',tipo:'text',req:1,w:'full',ac:'name',dica:'Vale como identificação de quem enviou. Se a Administração pedir assinatura, assine o PDF (por exemplo, pelo gov.br).'}]}],
+  anexos:v=>['PDF do formulário preenchido',...(v.a1?['CRLV de cada veículo']:[]),...(v.a2&&v.situacao==='Alugada'?['Contrato ou termo de locação da vaga']:[])]},
+
+ obra:{doc:'09',rota:'obra-online',arquivo:'09_Parecer_Obras_Reformas_CityOffices.pdf',titulo:'Parecer Técnico para Autorização de Obras e Reformas',curto:'Pedido de obra',
+  assunto:v=>'Pedido de obra (Parecer Técnico) | '+(v.unidade||'')+' | City Offices',
+  secoes:[
+   {t:'1. Solicitante',campos:[
+    {k:'nome',l:'Nome completo',tipo:'text',req:1,w:'full',ac:'name'},
+    {k:'unidade',l:'Unidade',tipo:'text',req:1,ph:'Ex.: Sala 1204'},
+    {k:'ocup',l:'Ocupante',tipo:'radio',op:['Proprietário','Locatário'],req:1},
+    {k:'tel',l:'Telefone para contato',tipo:'tel',req:1},{k:'email',l:'E-mail',tipo:'email',req:1},
+    {k:'ini',l:'Início da obra ou reforma',tipo:'date',req:1,futuro:1},{k:'fim',l:'Término previsto',tipo:'date',req:1,depois:'ini'}]},
+   {t:'2. Descrição e escopo da obra ou reforma',campos:[
+    {k:'desc',l:'Descrição da obra',tipo:'textarea',req:1,w:'full',ph:'Ex.: troca de piso, nova divisória em drywall, ponto elétrico extra, instalação de split.'}]},
+   {t:'3. Documentos que vou anexar para análise',campos:[
+    {k:'docs',l:'Marque o que vai junto no e-mail',tipo:'checks',w:'full',op:['Plantas de layout','Projetos das alterações (elétrica, hidráulica, sprinklers etc.)','ART e/ou RRT do responsável técnico','Lista dos profissionais (nome completo e RG ou CPF)']},
+    {k:'outros',l:'Outros documentos',tipo:'text',w:'full'},
+    {k:'assina',l:'Nome de quem preenche',tipo:'text',req:1,w:'full',ac:'name'}],
+    nota:'A obra só pode começar depois do parecer favorável. A seção 4 (parecer técnico) é preenchida pelo condomínio.'}],
+  anexos:v=>['PDF do formulário preenchido',...(v.docs||[]),...(v.outros?[v.outros]:[])]}
+};
+const FROTA=Object.fromEntries(Object.entries(FORMS).map(([id,f])=>[f.rota,id]));
+const FSTATE={};const FOPEN={};
+const TIPOS_VEIC=['Carro','Moto','Utilitário','Outro'];
+const soDig=t=>String(t||'').replace(/\D/g,'');
+function mascara(tipo,v){
+ const d=soDig(v);
+ if(tipo==='cpf'){const x=d.slice(0,11);let o=x.slice(0,3);if(x.length>3)o+='.'+x.slice(3,6);if(x.length>6)o+='.'+x.slice(6,9);if(x.length>9)o+='-'+x.slice(9);return o}
+ if(tipo==='tel'){const x=d.slice(0,11);if(x.length<=2)return x.length?'('+x:'';if(x.length<=6)return '('+x.slice(0,2)+') '+x.slice(2);if(x.length<=10)return '('+x.slice(0,2)+') '+x.slice(2,6)+'-'+x.slice(6);return '('+x.slice(0,2)+') '+x.slice(2,7)+'-'+x.slice(7)}
+ if(tipo==='cep'){const x=d.slice(0,8);return x.length>5?x.slice(0,2)+'.'+x.slice(2,5)+'-'+x.slice(5):(x.length>2?x.slice(0,2)+'.'+x.slice(2):x)}
+ if(tipo==='cnpj'){const x=String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,14);let o='';[...x].forEach((c,i)=>{o+=(i===2||i===5?'.':i===8?'/':i===12?'-':'')+c});return o}
+ if(tipo==='placa'){const x=String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'').slice(0,7);return x.length>3?x.slice(0,3)+'-'+x.slice(3):x}
+ return v}
+function cpfOk(v){const d=soDig(v);if(d.length!==11||/^(\d)\1+$/.test(d))return false;for(const n of[9,10]){let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=(s*10)%11%10;if(r!==+d[n])return false}return true}
+function cnpjOk(v){const x=String(v||'').toUpperCase().replace(/[^0-9A-Z]/g,'');if(!/^[0-9A-Z]{12}\d{2}$/.test(x)||/^(\d)\1+$/.test(x))return false;const val=c=>c.charCodeAt(0)-48;
+ const dv=n=>{const p=n===12?[5,4,3,2,9,8,7,6,5,4,3,2]:[6,5,4,3,2,9,8,7,6,5,4,3,2];let s=0;for(let i=0;i<n;i++)s+=val(x[i])*p[i];const r=s%11;return r<2?0:11-r};return dv(12)===+x[12]&&dv(13)===+x[13]}
+const emailOk=v=>/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i.test(String(v||'').trim());
+const dataBR=iso=>iso&&/^\d{4}-\d{2}-\d{2}$/.test(iso)?iso.split('-').reverse().join('/'):'';
+function agoraBR(){return new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date()).replace(',',' às')}
+const secAtiva=(s,v,id,i)=>!s.opc||!!FOPEN[id+'_'+i]||(!!s.auto&&s.auto(v));
+const campoVisivel=(c,v)=>!c.show||c.show(v);
+
+/* ---------- Tela do formulário ---------- */
+function paginaForm(id){
+ const f=FORMS[id];const v=FSTATE[id]||(FSTATE[id]={});
+ if(id==='veiculos'&&!v.unidade&&FSTATE.ficha&&FSTATE.ficha.unidade){v.unidade=FSTATE.ficha.unidade;if(FSTATE.ficha.ocupante)v.resp={'Proprietário(a)':'Proprietário(a)','Locatário(a)':'Locatário(a)'}[FSTATE.ficha.ocupante]||''}
+ if(id==='veiculos'&&!Array.isArray(v.veic))v.veic=[{}];
+ return `<div class="ftop"><div>${ic('info')}</div><p><b>Preencha aqui e envie em poucos passos.</b> No final você baixa o PDF no layout oficial do Documento ${f.doc} e envia para a Administração pelo e-mail que preferir. Nada fica guardado no portal. Prefere papel? <a href="${PASTA_DOCS}${f.arquivo}" target="_blank" rel="noopener">Abra o formulário em PDF</a>.</p></div>
+ <form class="fform" id="fform" novalidate onsubmit="event.preventDefault();revisarForm('${id}')" oninput="mudouForm('${id}',event)" onchange="mudouForm('${id}',event)">
+ ${f.secoes.map((s,i)=>secaoHTML(id,s,i,v)).join('')}
+ <div class="fbar"><span>Campos com <b class="req">*</b> são obrigatórios.</span><button class="btn gold" type="submit">Revisar e enviar</button></div></form>
+ <div id="freview" class="freview" hidden></div>`}
+function secaoHTML(id,s,i,v){
+ const on=secAtiva(s,v,id,i);
+ return `<section class="fsec" id="fs_${i}"><h2>${s.t}${s.opc?' <small>se aplicável</small>':''}</h2>
+ ${s.opc?`<label class="check fopc"><input type="checkbox" data-opc="${i}" ${on?'checked':''}> ${s.opc}</label>`:''}
+ <div class="fgrid" ${on?'':'hidden'} data-corpo="${i}">${s.campos.map(c=>campoHTML(id,c,v)).join('')}</div>
+ ${s.nota?`<p class="fnota" ${on?'':'hidden'} data-corpo="${i}">${s.nota}</p>`:''}
+ ${s.aviso?`<div class="alert fav" data-aviso="${i}" ${s.aviso(v)?'':'hidden'}>${ic('info')}<div>${s.aviso(v)}</div></div>`:''}</section>`}
+function campoHTML(id,c,v){
+ const fid='f_'+id+'_'+c.k,val=v[c.k],r=c.req?' <b class="req">*</b>':'',full=c.w==='full'?' full':'',vis=campoVisivel(c,v)?'':' hidden';
+ const dica=c.dica?`<small class="fdica">${c.dica}</small>`:'';
+ if(c.tipo==='radio')return `<fieldset class="field${full}" data-k="${c.k}"${vis}><legend>${c.l}${r}</legend><div class="fopts">${c.op.map((o,j)=>`<label class="fopt"><input type="radio" name="${fid}" data-k="${c.k}" value="${esc(o)}" ${val===o?'checked':''}><span>${o}</span></label>`).join('')}</div><small class="ferr"></small></fieldset>`;
+ if(c.tipo==='checks')return `<fieldset class="field${full}" data-k="${c.k}"${vis}><legend>${c.l}</legend><div class="fchecks">${c.op.map(o=>`<label class="check"><input type="checkbox" data-k="${c.k}" data-multi="1" value="${esc(o)}" ${(val||[]).includes(o)?'checked':''}> <span>${o}</span></label>`).join('')}</div></fieldset>`;
+ if(c.tipo==='check')return `<div class="field${full}" data-k="${c.k}"${vis}><label class="check"><input type="checkbox" data-k="${c.k}" ${val?'checked':''}> <span>${c.l}${r}</span></label><small class="ferr"></small></div>`;
+ if(c.tipo==='linhas')return `<div class="field full" data-k="${c.k}"><div id="veicRows">${linhasHTML(id,v)}</div><small class="ferr"></small></div>`;
+ const tipoInput={email:'email',tel:'tel',number:'number',date:'date'}[c.tipo]||'text';
+ const modo={cpf:'numeric',tel:'tel',cep:'numeric',number:'numeric'}[c.tipo];
+ const ph=c.ph||{cpf:'000.000.000-00',tel:'(61) 00000-0000',cep:'00.000-000',cnpj:'00.000.000/0000-00',email:'nome@exemplo.com'}[c.tipo]||'';
+ const campo=c.tipo==='textarea'?`<textarea id="${fid}" data-k="${c.k}" placeholder="${esc(ph)}" maxlength="3000">${esc(val||'')}</textarea>`
+  :`<input id="${fid}" type="${tipoInput}" data-k="${c.k}" data-tipo="${c.tipo}" value="${esc(val||'')}" placeholder="${esc(ph)}"${modo?` inputmode="${modo}"`:''}${c.ac?` autocomplete="${c.ac}"`:' autocomplete="off"'}${c.min?` min="${c.min}"`:''}${c.max?` max="${c.max}"`:''} maxlength="160">`;
+ const bol=c.boleto?`<label class="check fbol"><input type="checkbox" data-k="${c.boleto}" ${v[c.boleto]?'checked':''}> Boleto neste e-mail</label>`:'';
+ return `<div class="field${full}" data-k="${c.k}"${vis}><label for="${fid}">${c.l}${r}</label>${campo}${bol}${dica}<small class="ferr"></small></div>`}
+function linhasHTML(id,v){
+ const rows=v.veic||[{}];
+ return rows.map((r,i)=>`<div class="vrow" data-row="${i}"><div class="vrow-h"><b>Veículo ${i+1}</b>${rows.length>1?`<button type="button" class="vdel" onclick="removerVeic(${i})">Remover</button>`:''}</div>
+ <div class="vgrid">
+ <div class="field"><label for="v${i}_placa">Placa <b class="req">*</b></label><input id="v${i}_placa" data-row="${i}" data-c="placa" data-tipo="placa" value="${esc(r.placa||'')}" placeholder="ABC-1D23" autocomplete="off" autocapitalize="characters"><small class="ferr"></small></div>
+ <div class="field"><label for="v${i}_tipo">Tipo de veículo <b class="req">*</b></label><select id="v${i}_tipo" data-row="${i}" data-c="tipo"><option value="">Selecione</option>${TIPOS_VEIC.map(t=>`<option ${r.tipo===t?'selected':''}>${t}</option>`).join('')}</select><small class="ferr"></small></div>
+ <div class="field"><label for="v${i}_modelo">Marca / Modelo <b class="req">*</b></label><input id="v${i}_modelo" data-row="${i}" data-c="modelo" value="${esc(r.modelo||'')}" placeholder="Ex.: Toyota Corolla" maxlength="80"><small class="ferr"></small></div>
+ <div class="field"><label for="v${i}_cor">Cor</label><input id="v${i}_cor" data-row="${i}" data-c="cor" value="${esc(r.cor||'')}" maxlength="40"></div>
+ <div class="field"><label for="v${i}_vaga">Nº da vaga</label><input id="v${i}_vaga" data-row="${i}" data-c="vaga" value="${esc(r.vaga||'')}" maxlength="20"></div>
+ <div class="field"><label for="v${i}_cond">Condutor responsável</label><input id="v${i}_cond" data-row="${i}" data-c="cond" value="${esc(r.cond||'')}" maxlength="80"></div>
+ </div></div>`).join('')+(rows.length<6?`<button type="button" class="btn sm ghost" onclick="adicionarVeic()">+ Adicionar veículo</button>`:'')}
+function adicionarVeic(){const v=FSTATE.veiculos;v.veic.push({});$('#veicRows').innerHTML=linhasHTML('veiculos',v);const n=v.veic.length-1;$('#v'+n+'_placa').focus()}
+function removerVeic(i){const v=FSTATE.veiculos;v.veic.splice(i,1);if(!v.veic.length)v.veic=[{}];$('#veicRows').innerHTML=linhasHTML('veiculos',v)}
+function mudouForm(id,e){
+ const t=e.target,v=FSTATE[id];if(!t||!t.dataset)return;
+ if(t.dataset.opc!==undefined){FOPEN[id+'_'+t.dataset.opc]=t.checked;atualizarVisiveis(id);return}
+ if(t.dataset.row!==undefined){const r=v.veic[+t.dataset.row];if(t.dataset.tipo==='placa'&&e.type==='input'){const p=t.selectionStart===t.value.length;t.value=mascara('placa',t.value);if(p)t.selectionStart=t.selectionEnd=t.value.length}r[t.dataset.c]=t.value;limparErro(t);return}
+ const k=t.dataset.k;if(!k)return;
+ if(t.type==='radio'){if(t.checked)v[k]=t.value}
+ else if(t.type==='checkbox'){if(t.dataset.multi){const s=new Set(v[k]||[]);t.checked?s.add(t.value):s.delete(t.value);v[k]=[...s]}else v[k]=t.checked}
+ else{if(['cpf','tel','cep','cnpj'].includes(t.dataset.tipo)&&e.type==='input'){const fim=t.selectionStart===t.value.length;t.value=mascara(t.dataset.tipo,t.value);if(fim)t.selectionStart=t.selectionEnd=t.value.length}v[k]=t.value}
+ limparErro(t);atualizarVisiveis(id);$('#freview').hidden=true}
+function limparErro(t){const f=t.closest('.field');if(f){f.classList.remove('err');const m=f.querySelector('.ferr');if(m)m.textContent=''}}
+function atualizarVisiveis(id){
+ const f=FORMS[id],v=FSTATE[id];
+ f.secoes.forEach((s,i)=>{const on=secAtiva(s,v,id,i);document.querySelectorAll(`#fs_${i} [data-corpo]`).forEach(el=>el.hidden=!on);
+  const cb=document.querySelector(`#fs_${i} [data-opc]`);if(cb&&s.auto&&s.auto(v)&&!cb.checked){cb.checked=true;FOPEN[id+'_'+i]=true}
+  s.campos.forEach(c=>{const el=document.querySelector(`#fs_${i} .field[data-k="${c.k}"]`);if(el)el.hidden=!campoVisivel(c,v)});
+  if(s.aviso){const a=document.querySelector(`#fs_${i} [data-aviso]`);const h=s.aviso(v);a.hidden=!h;if(h)a.querySelector('div').innerHTML=h}})}
+
+/* ---------- Validação ---------- */
+function validarForm(id){
+ const f=FORMS[id],v=FSTATE[id],erros=[];const hoje=hojeBR();
+ const marca=(k,msg,row,c)=>{const el=row!==undefined?document.getElementById('v'+row+'_'+c):document.querySelector(`#fform .field[data-k="${k}"]`);const fld=el&&(el.classList.contains('field')?el:el.closest('.field'));if(fld){fld.classList.add('err');const m=fld.querySelector('.ferr');if(m)m.textContent=msg}erros.push(fld||el)};
+ document.querySelectorAll('#fform .field.err').forEach(x=>{x.classList.remove('err');const m=x.querySelector('.ferr');if(m)m.textContent=''});
+ f.secoes.forEach((s,i)=>{if(!secAtiva(s,v,id,i))return;s.campos.forEach(c=>{if(!campoVisivel(c,v))return;const val=v[c.k];
+  if(c.tipo==='linhas'){(v.veic||[]).forEach((r,j)=>{if(!r.placa)marca(c.k,'Informe a placa.',j,'placa');else if(!/^[A-Z]{3}-?\d[A-Z0-9]\d{2}$/.test(r.placa))marca(c.k,'Placa inválida. Ex.: ABC-1D23 ou ABC-1234.',j,'placa');if(!r.tipo)marca(c.k,'Escolha o tipo.',j,'tipo');if(!(r.modelo||'').trim())marca(c.k,'Informe marca e modelo.',j,'modelo')});
+   const q=+v.qtd||0;if(q&&(v.veic||[]).length>q)marca('qtd','Há mais veículos do que vagas. Ajuste a quantidade ou remova um veículo.');return}
+  const vazio=c.tipo==='check'?!val:!String(val||'').trim();
+  if(c.req&&vazio){marca(c.k,c.tipo==='check'?'Marque para continuar.':c.tipo==='radio'?'Escolha uma opção.':'Preencha este campo.');return}
+  if(vazio)return;
+  if(c.tipo==='cpf'&&!cpfOk(val))marca(c.k,'CPF inválido. Confira os números.');
+  if(c.tipo==='cnpj'&&!cnpjOk(val))marca(c.k,'CNPJ inválido. Confira os caracteres.');
+  if(c.tipo==='email'&&!emailOk(val))marca(c.k,'E-mail inválido.');
+  if(c.tipo==='tel'&&soDig(val).length<10)marca(c.k,'Telefone incompleto. Inclua o DDD.');
+  if(c.tipo==='cep'&&soDig(val).length!==8)marca(c.k,'CEP incompleto.');
+  if(c.tipo==='number'&&(+val<(c.min||0)||+val>(c.max||99)))marca(c.k,'Use um número entre '+(c.min||0)+' e '+(c.max||99)+'.');
+  if(c.tipo==='date'&&c.futuro&&val<hoje)marca(c.k,'A data não pode ser anterior a hoje.');
+  if(c.tipo==='date'&&c.depois&&v[c.depois]&&val<v[c.depois])marca(c.k,'O término deve ser depois do início.')})});
+ return erros}
+function revisarForm(id){
+ const erros=validarForm(id);
+ if(erros.length){const p=erros.find(Boolean);if(p){p.scrollIntoView({behavior:'smooth',block:'center'});const inp=p.querySelector&&p.querySelector('input,select,textarea');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),350)}toast(erros.length===1?'Confira o campo destacado.':'Confira os '+erros.length+' campos destacados.');return}
+ const f=FORMS[id],v=FSTATE[id],r=$('#freview');FSTATE[id]._quando=agoraBR();
+ r.innerHTML=`<h2>${ic('mail')} Pronto para enviar</h2>
+ <ol class="fpassos">
+ <li><b>Baixe o PDF do formulário</b><span>Sai no layout oficial do Documento ${f.doc}, com os seus dados. Na janela que abrir, escolha <i>Salvar como PDF</i>.</span><button type="button" class="btn" onclick="baixarPDF('${id}')">${ic('download')}Baixar PDF</button></li>
+ <li><b>Abra o e-mail já preenchido</b><span>Destinatário, assunto e todos os dados já vão prontos. Escolha onde você usa e-mail:</span>
+  <div class="fenvio"><button type="button" class="btn ghost" onclick="enviarFormOnline('${id}','gmail')">Gmail</button><button type="button" class="btn ghost" onclick="enviarFormOnline('${id}','outlook')">Outlook / Hotmail</button><button type="button" class="btn ghost" onclick="enviarFormOnline('${id}','app')">App de e-mail</button></div>
+  <button type="button" class="flink" onclick="copiarFormatado('${id}')">Prefere o formulário formatado no corpo do e-mail? Copie aqui e cole no e-mail (Ctrl+V).</button></li>
+ <li><b>Anexe e envie para ${esc(CONTATO.email)}</b><ul>${f.anexos(v).map(a=>`<li>${esc(a)}</li>`).join('')}</ul></li></ol>
+ <p class="fnota">Os dados ficam só nesta aba do navegador e somem ao fechá-la. O portal não guarda nem envia nada sozinho.</p>
+ <button type="button" class="flink" onclick="$('#freview').hidden=true;$('#fform').scrollIntoView({behavior:'smooth'})">Voltar e corrigir algum dado</button>`;
+ r.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* ---------- Conteúdo preenchido (texto, HTML e PDF) ---------- */
+function linhasForm(id){
+ const f=FORMS[id],v=FSTATE[id],out=[];
+ f.secoes.forEach((s,i)=>{if(!secAtiva(s,v,id,i))return;const itens=[];
+  s.campos.forEach(c=>{if(!campoVisivel(c,v))return;const val=v[c.k];
+   if(c.tipo==='linhas'){(v.veic||[]).forEach((r,j)=>itens.push({veic:true,l:'Veículo '+(j+1),r}));return}
+   if(c.tipo==='checks'){itens.push({l:c.l.replace(/^Marque (o que vai junto no e-mail|os documentos que você vai anexar ao e-mail)$/,'Documentos anexados'),lista:c.op.map(o=>[o,(val||[]).includes(o)])});return}
+   if(c.tipo==='check'){itens.push({l:c.l,marcado:!!val,check:true});return}
+   let t=c.tipo==='date'?dataBR(val):String(val||'').trim();
+   if(c.boleto&&v[c.boleto]&&t)t+=' (boleto neste e-mail)';
+   itens.push({l:c.l,v:t,full:c.w==='full'})});
+  out.push({t:s.t,itens,nota:s.nota})});
+ return out}
+function textoForm(id){
+ const f=FORMS[id],v=FSTATE[id],L=[];
+ L.push(f.titulo.toUpperCase()+' (Documento '+f.doc+')');L.push('Condomínio do Edifício City Offices');L.push('Preenchido no Portal do Condômino em '+(v._quando||agoraBR()));L.push('');
+ linhasForm(id).forEach(s=>{L.push('━━ '+s.t.toUpperCase());
+  s.itens.forEach(it=>{if(it.veic){const r=it.r;L.push('• '+it.l+': '+[r.placa,r.tipo,r.modelo,r.cor].filter(Boolean).join(' · ')+(r.vaga?' · vaga '+r.vaga:'')+(r.cond?' · condutor: '+r.cond:''));return}
+   if(it.lista){const m=it.lista.filter(x=>x[1]).map(x=>x[0]);L.push(it.l+': '+(m.length?'':'nenhum marcado'));m.forEach(x=>L.push('  ✔ '+x));return}
+   if(it.check){L.push((it.marcado?'✔ ':'✘ ')+it.l);return}
+   L.push(it.l+': '+(it.v||'—'))});L.push('')});
+ L.push('Anexos:');f.anexos(v).forEach(a=>L.push('- '+a));L.push('');L.push('Enviado a partir do Portal do Condômino City Offices.');
+ return L.join('\n')}
+function htmlEmailForm(id){
+ const f=FORMS[id],v=FSTATE[id],nv='#14283f',gd='#b9985a',bd='#e2e7ee';
+ const td='padding:6px 10px;border:1px solid '+bd+';font:14px Arial,sans-serif;vertical-align:top;';
+ let h=`<div style="font:14px Arial,sans-serif;color:#1f2d3d;max-width:680px"><div style="border-bottom:3px solid ${gd};padding-bottom:8px;margin-bottom:12px"><div style="font-size:12px;color:#5f6f84">CONDOMÍNIO DO EDIFÍCIO CITY OFFICES</div><div style="font-size:20px;font-weight:bold;color:${nv}">${esc(f.titulo)}</div><div style="font-size:12px;color:#5f6f84">Documento ${f.doc} · preenchido no Portal do Condômino em ${esc(v._quando||agoraBR())}</div></div>`;
+ linhasForm(id).forEach(s=>{h+=`<div style="background:${nv};color:#fff;font-weight:bold;padding:6px 10px;margin-top:14px;font-size:14px">${esc(s.t)}</div><table style="border-collapse:collapse;width:100%">`;
+  s.itens.forEach(it=>{let val;
+   if(it.veic){const r=it.r;val=esc([r.placa,r.tipo,r.modelo,r.cor].filter(Boolean).join(' · ')+(r.vaga?' · vaga '+r.vaga:'')+(r.cond?' · condutor: '+r.cond:''))}
+   else if(it.lista)val=it.lista.map(x=>(x[1]?'☒ ':'☐ ')+esc(x[0])).join('<br>');
+   else if(it.check){h+=`<tr><td colspan="2" style="${td}">${it.marcado?'☒':'☐'} ${esc(it.l)}</td></tr>`;return}
+   else val=esc(it.v||'—').replace(/\n/g,'<br>');
+   h+=`<tr><td style="${td}background:#f4f6f9;font-weight:bold;color:${nv};width:34%">${esc(it.l)}</td><td style="${td}">${val}</td></tr>`});
+  h+='</table>'});
+ h+=`<p style="font-size:12px;color:#5f6f84;margin-top:14px">Anexos: ${f.anexos(v).map(esc).join('; ')}.</p></div>`;return h}
+function pdfHTML(id){
+ const f=FORMS[id],v=FSTATE[id],logo=($('.brandlogo')||{}).src||'';
+ const mk=o=>o?'☒':'☐';
+ const secs=[];
+ linhasForm(id).forEach(s=>{let rows='',pend=null;
+  const flush=()=>{if(pend){rows+=`<tr><th>${esc(pend.l)}</th><td colspan="3">${esc(pend.v||'')}</td></tr>`;pend=null}};
+  s.itens.forEach(it=>{
+   if(it.veic){flush();return}
+   if(it.lista){flush();rows+=`<tr><td colspan="4" class="pl">${it.lista.map(x=>`<span>${mk(x[1])} ${esc(x[0])}</span>`).join('')}</td></tr>`;return}
+   if(it.check){flush();rows+=`<tr><td colspan="4" class="pc">${mk(it.marcado)} ${esc(it.l)}</td></tr>`;return}
+   const src=FORMS[id].secoes.flatMap(x=>x.campos).find(c=>c.l===it.l);
+   if(src&&src.tipo==='radio'){flush();rows+=`<tr><th>${esc(it.l)}</th><td colspan="3" class="pr">${src.op.map(o=>`<span>${mk(v[src.k]===o)} ${esc(o)}</span>`).join('')}</td></tr>`;return}
+   if(it.full||String(it.v||'').length>38){flush();rows+=`<tr><th>${esc(it.l)}</th><td colspan="3">${esc(it.v||'').replace(/\n/g,'<br>')}</td></tr>`;return}
+   if(pend){rows+=`<tr><th>${esc(pend.l)}</th><td>${esc(pend.v||'')}</td><th>${esc(it.l)}</th><td>${esc(it.v||'')}</td></tr>`;pend=null}else pend=it});
+  flush();
+  const veics=s.itens.filter(x=>x.veic);
+  if(veics.length)rows+=`<tr><td colspan="4" class="pt"><table class="pv"><tr><th>Nº da vaga</th><th>Tipo</th><th>Marca / Modelo</th><th>Cor</th><th>Placa</th><th>Condutor</th></tr>${veics.map(x=>`<tr><td>${esc(x.r.vaga||'')}</td><td>${esc(x.r.tipo||'')}</td><td>${esc(x.r.modelo||'')}</td><td>${esc(x.r.cor||'')}</td><td>${esc(x.r.placa||'')}</td><td>${esc(x.r.cond||'')}</td></tr>`).join('')}</table></td></tr>`;
+  secs.push(`<section class="ps"><h2>${esc(s.t)}</h2><table class="pg">${rows}</table>${s.nota?`<p class="pn">${esc(s.nota)}</p>`:''}</section>`)});
+ let corpo='';
+ if(id==='obra')corpo=secs.join('')+`<section class="ps"><h2>4. Parecer técnico <small>uso do condomínio</small></h2><table class="pg"><tr><td colspan="4" class="pr"><span>☐ Favorável</span><span>☐ Favorável com ressalvas</span><span>☐ Desfavorável</span></td></tr><tr><th>Local e data</th><td colspan="3">Brasília/DF, ____ / ____ / ________</td></tr><tr><th>Assinatura e carimbo do responsável pelo parecer</th><td colspan="3" style="height:46px"></td></tr></table></section>`;
+ const assina=id==='obra'?'':`<section class="ps"><table class="pg"><tr><th>Assinatura</th><td style="height:40px"></td><th>Data</th><td>${esc((v._quando||'').split(' ')[0])}</td></tr><tr><th>Uso da Administração</th><td>Recebido em ____ / ____ / ________</td><th>Por</th><td></td></tr></table></section>`;
+ return `<div class="pdoc"><header class="ph"><img src="${logo}" alt=""><div><b>CONDOMÍNIO DO EDIFÍCIO CITY OFFICES</b><span>Jornalista Carlos Castello Branco</span><span>SIG Quadra 2, Lotes 420, 430 e 440, Brasília/DF, CEP 70.610-420</span></div><img src="${MKB_LOGO}" alt=""></header>
+ <div class="ptit"><h1>${esc(f.titulo)}</h1><span>Documento ${f.doc}</span></div>
+ <div class="pnote"><b>Preenchido no Portal do Condômino</b> em ${esc(v._quando||agoraBR())}, por ${esc(v.assina||'')}. Enviar para ${esc(CONTATO.email)} com os anexos indicados.</div>
+ ${id==='obra'?corpo:secs.slice(0,-1).join('')+'<div class="pkeep">'+secs[secs.length-1]+assina+'</div>'}
+ <p class="plgpd">Dados pessoais tratados com sigilo, conforme a LGPD (Lei nº 13.709/2018) e o Guia de Proteção de Dados do condomínio (Documento 14).</p>
+ <footer class="pf">Administração: ${esc(CONTATO.adm.rot)} | ${esc(CONTATO.email)} | Portaria 24h: ${esc(CONTATO.portaria.rot)}<br>Documento ${f.doc} | ${esc(f.titulo)}</footer></div>`}
+function nomeArquivo(id){const f=FORMS[id],v=FSTATE[id];return (f.curto+' '+(v.unidade||'')).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'_')+'_CityOffices'}
+function baixarPDF(id){
+ let p=$('#printdoc');if(!p){p=document.createElement('div');p.id='printdoc';document.body.appendChild(p)}
+ p.innerHTML=pdfHTML(id);const t=document.title;document.title=nomeArquivo(id);document.body.classList.add('imprimindo');
+ const fim=()=>{document.title=t;document.body.classList.remove('imprimindo');window.removeEventListener('afterprint',fim)};
+ window.addEventListener('afterprint',fim);setTimeout(()=>window.print(),60)}
+function enviarFormOnline(id,via){const f=FORMS[id],v=FSTATE[id];abrirCompositor(via,CONTATO.email,f.assunto(v),textoForm(id))}
+async function copiarFormatado(id){
+ const html=htmlEmailForm(id),txt=textoForm(id);
+ try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);toast('Formulário copiado. No e-mail, apague o texto e cole (Ctrl+V).');return}}catch(e){}
+ const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0';d.innerHTML=html;document.body.appendChild(d);
+ const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}s.removeAllRanges();d.remove();
+ toast(ok?'Formulário copiado. No e-mail, apague o texto e cole (Ctrl+V).':'Não foi possível copiar neste navegador. Use o PDF.')}
+
+/* ---------- Envio por e-mail: Gmail, Outlook ou app ---------- */
+function urlCompositor(via,para,assunto,corpo){
+ const e=encodeURIComponent;
+ if(via==='gmail')return 'https://mail.google.com/mail/?view=cm&fs=1&to='+e(para)+'&su='+e(assunto)+'&body='+e(corpo);
+ if(via==='outlook')return 'https://outlook.live.com/mail/0/deeplink/compose?to='+e(para)+'&subject='+e(assunto)+'&body='+e(corpo);
+ return 'mailto:'+para+'?subject='+e(assunto)+'&body='+e(corpo)}
+function abrirCompositor(via,para,assunto,corpo,dica){
+ const u=urlCompositor(via,para,assunto,corpo);
+ if(via==='app'){location.href=u;toast(dica||'Abrindo o seu app de e-mail. Se nada abrir, use Gmail ou Outlook.');return}
+ const w=window.open(u,'_blank','noopener');if(!w)location.href=u;toast(dica||'E-mail aberto em outra aba. Anexe os arquivos e envie.')}
+let EMAIL_PEND=null;
+function escolherEmail(para,assunto,corpo,dica){
+ EMAIL_PEND={para,assunto,corpo,dica};let m=$('#emailSheet');
+ if(!m){m=document.createElement('div');m.id='emailSheet';m.className='esheet';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-labelledby','esTit');
+  m.innerHTML=`<div class="esbox"><button type="button" class="esx" aria-label="Fechar" onclick="fecharEmail()">${ic('close')}</button><h2 id="esTit">Enviar por qual e-mail?</h2><p>A mensagem abre pronta, com destinatário e assunto.</p>
+  <button type="button" class="esopt" data-via="gmail"><b>Gmail</b><span>Abre no navegador</span></button><button type="button" class="esopt" data-via="outlook"><b>Outlook / Hotmail</b><span>Abre no navegador</span></button><button type="button" class="esopt" data-via="app"><b>App de e-mail</b><span>Mail, Outlook do computador ou o app do celular</span></button>
+  <button type="button" class="flink" data-via="copiar">Copiar o texto e o endereço</button></div>`;
+  m.addEventListener('click',e=>{if(e.target===m){fecharEmail();return}const b=e.target.closest('[data-via]');if(!b)return;const p=EMAIL_PEND;fecharEmail();
+   if(b.dataset.via==='copiar'){const t='Para: '+p.para+'\nAssunto: '+p.assunto+'\n\n'+p.corpo;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Texto copiado. Cole no seu e-mail.'),()=>toast('Envie para '+p.para));return}
+   abrirCompositor(b.dataset.via,p.para,p.assunto,p.corpo,p.dica)});
+  document.body.appendChild(m)}
+ m.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>m.querySelector('.esopt').focus(),30)}
+function fecharEmail(){const m=$('#emailSheet');if(m)m.classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharEmail()});
+/* Todo link mailto: do portal passa pela escolha do e-mail */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();
+ const u=new URL(a.href);escolherEmail(decodeURIComponent(u.pathname),u.searchParams.get('subject')||'',u.searchParams.get('body')||'')});
 
 /* ---------- Início da aplicação ---------- */
 montarInicio();indexar();window.addEventListener('hashchange',render);render();setInterval(painel,30000);carregarDados();
